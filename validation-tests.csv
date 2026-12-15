@@ -1,0 +1,8 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,0,0,PASS,Repeated order_id values in retail-sales-clean.csv (raw file had 25 duplicate rows)
+T02,Missing or empty input,"0 clean, 0 dup, 0 quarantined","0 clean, 0 dup, 0 quarantined",PASS,clean() run on a headers-only file (synthetic); no error raised
+T03,Constraint violation,quarantined,quarantined,PASS,"ORD-9003 has date 2026-02-30, which is not a real calendar date (synthetic)"
+T04,Invalid dates in real data,0,0,PASS,Rows in clean file whose date fails YYYY-MM-DD parsing
+T05,Missing prices in real data,0,0,PASS,Blank or non-numeric unit_price rows in clean file
+T06,Row reconciliation,525,525,PASS,clean + duplicates + quarantined equals raw row count
+T07,Mixed bad rows (synthetic),"1 clean, 1 dup, 3 quarantined","1 clean, 1 dup, 3 quarantined",PASS,clean() run on 5 labelled synthetic rows

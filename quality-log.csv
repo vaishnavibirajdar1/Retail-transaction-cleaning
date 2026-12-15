@@ -1,0 +1,9 @@
+check,value
+rows_in_raw_file,525
+exact_duplicate_rows_removed,25
+rows_quarantined_invalid_date,10
+rows_quarantined_missing_unit_price,8
+rows_quarantined_total,17
+category_labels_standardised,9
+rows_in_clean_file,483
+reconciliation_clean+duplicates+quarantined,525
